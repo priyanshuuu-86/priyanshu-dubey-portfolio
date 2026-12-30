@@ -1,0 +1,4 @@
+risk_tier,customers,retained_90d,retention_rate_pct,avg_forward_revenue_90d,median_forward_revenue_90d,total_forward_revenue_90d,trailing_12m_revenue
+High,2669,1062,39.79,356.36,0.0,951120.05,2725528.96
+Medium,517,345,66.73,763.78,318.55,394876.2,1193240.73
+Low,1127,780,69.21,1465.76,384.56,1651915.7,4348167.09

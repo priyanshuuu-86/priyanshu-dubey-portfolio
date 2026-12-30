@@ -1,0 +1,27 @@
+{
+  "source": "UCI Online Retail II (DOI 10.24432/C5CG6D)",
+  "sheets": [
+    "Year 2009-2010",
+    "Year 2010-2011"
+  ],
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "raw_rows": 1067371,
+  "duplicates_removed": 34337,
+  "cancelled_invoice_rows_removed": 19110,
+  "nonpositive_quantity_rows_removed": 3393,
+  "nonpositive_price_rows_removed": 2621,
+  "valid_sales_rows": 1007910,
+  "valid_sales_revenue_gbp": 20464646.52,
+  "unique_invoices_valid": 40076,
+  "unique_products_valid": 4744,
+  "missing_customer_rows": 228487,
+  "missing_customer_revenue_gbp": 3090394.12,
+  "missing_customer_revenue_share_pct": 15.1,
+  "customer_sales_rows": 779423,
+  "customer_sales_revenue_gbp": 17374252.4,
+  "unique_customers": 5878,
+  "unique_customer_invoices": 36969,
+  "countries": 41,
+  "run_seconds": 39.1
+}

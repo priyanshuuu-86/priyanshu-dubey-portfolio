@@ -1,0 +1,30 @@
+# Raw data — never commit
+**/data/raw/
+**/*.zip
+**/*.xlsx
+**/*.xls
+**/*.csv.gz
+**/*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+.pytest_cache/
+**/.pytest_cache/
+
+# Logs
+**/*.log
+
+# Large model artifacts
+**/models/*.pkl
+**/models/*.joblib
+**/models/*.txt
+**/models/*.bin
+
+# Streamlit / local
+.streamlit/secrets.toml

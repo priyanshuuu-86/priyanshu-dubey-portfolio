@@ -1,0 +1,20 @@
+{
+  "top_features": [
+    "EXT_SOURCE_MEAN",
+    "CREDIT_TERM_MONTHS",
+    "CODE_GENDER",
+    "ORGANIZATION_TYPE",
+    "BUREAU_DEBT_TO_CREDIT",
+    "PREV_CNT_PAYMENT_MEAN",
+    "OWN_CAR_AGE",
+    "PREV_AMT_ANNUITY_MEAN",
+    "PREV_CREDIT_TO_APPLICATION",
+    "EXT_SOURCE_1",
+    "NAME_EDUCATION_TYPE",
+    "BUREAU_AMT_MAX_OVERDUE"
+  ],
+  "base_value_logodds": -2.8941,
+  "base_pd": 0.0524,
+  "n_rows": 3000,
+  "sample_stratified_note": "Stratified sample of holdout applicants (default rate preserved)."
+}

@@ -1,0 +1,4 @@
+model,holdout_auc,holdout_pr_auc,holdout_ks,holdout_brier,cv_auc_mean,cv_auc_std
+Logistic regression baseline,0.76309,0.25165,0.3916,0.06744,,
+LightGBM (raw),0.78146,0.27864,0.4209,0.06612,0.77656,0.00124
+LightGBM (isotonic-calibrated),0.78123,0.27207,0.4195,0.06614,0.77656,0.00124

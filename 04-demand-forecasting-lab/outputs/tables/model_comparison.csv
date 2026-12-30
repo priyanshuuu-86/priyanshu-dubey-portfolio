@@ -1,0 +1,4 @@
+model,rmspe_mean,rmspe_std,wmape_mean,rmspe_fold1,rmspe_fold2,rmspe_fold3
+Naive baseline (store mean × day-of-week),0.2243,0.0167,0.1822,0.2449,0.2039,0.224
+Ridge regression (log target),0.2241,0.0067,0.1462,0.2304,0.2148,0.2271
+LightGBM (log target) — selected,0.1305,0.0104,0.0943,0.1451,0.1239,0.1224

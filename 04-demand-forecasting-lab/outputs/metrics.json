@@ -1,0 +1,549 @@
+{
+  "dataset": {
+    "name": "Rossmann Store Sales",
+    "train_rows": 1017209,
+    "stores_train": 1115,
+    "train_start": "2013-01-01",
+    "train_end": "2015-07-31",
+    "test_rows": 41088,
+    "stores_test": 856,
+    "test_start": "2015-08-01",
+    "test_end": "2015-09-17",
+    "modelled_open_rows": 844338,
+    "features": 36
+  },
+  "data_quality": {
+    "raw": {
+      "train_rows": 1017209,
+      "train_stores": 1115,
+      "train_start": "2013-01-01",
+      "train_end": "2015-07-31",
+      "test_rows": 41088,
+      "test_stores": 856,
+      "test_start": "2015-08-01",
+      "test_end": "2015-09-17",
+      "stores": 1115
+    },
+    "open_days": {
+      "train_open_rows": 844392,
+      "train_closed_rows": 172817,
+      "open_share_pct": 83.0,
+      "open_but_zero_sales_rows": 54,
+      "train_open_with_sales_rows": 844338,
+      "test_open_rows": 35093,
+      "test_open_share_pct": 85.4,
+      "stores_open_sunday_rows": 3593,
+      "stores_ever_open_sunday": 33,
+      "total_stores_in_train": 1115
+    },
+    "sales": {
+      "mean_open": 6956.0,
+      "median_open": 6369.0,
+      "p95_open": 12668.0,
+      "max_open": 41551,
+      "zero_sales_all_rows_pct": 17.0
+    },
+    "store_metadata_missing": {
+      "CompetitionDistance": 3,
+      "CompetitionOpenSinceMonth": 354,
+      "CompetitionOpenSinceYear": 354,
+      "Promo2SinceWeek": 544,
+      "Promo2SinceYear": 544,
+      "Promo2StartDate": 544
+    },
+    "state_holiday_counts": {
+      "0": 986159,
+      "a": 20260,
+      "b": 6690,
+      "c": 4100
+    },
+    "promo_share_pct": 44.6,
+    "store_types": {
+      "a": 602,
+      "d": 348,
+      "c": 148,
+      "b": 17
+    }
+  },
+  "eda": {
+    "mean_sales_open": 7253.9,
+    "promo_mean": 8228.3,
+    "nonpromo_mean": 5929.4,
+    "promo_uplift_pct": 38.8,
+    "december_peak_mean": 10414.3,
+    "non_december_mean": 6850.6,
+    "december_uplift_pct": 52.0,
+    "sunday_open_stores": 33
+  },
+  "backtest": {
+    "design": "3 rolling-origin folds \u00d7 42-day (6-week) forecast windows; each fold trains only on data before its window; early stopping uses an inner 6-week window inside the training history, then the model is refit on all history before the fold.",
+    "validation_window": "2015-06-20 \u2192 2015-07-31",
+    "folds": [
+      {
+        "fold": 1,
+        "valid_start": "2015-03-28",
+        "valid_end": "2015-05-08",
+        "history_rows": 876719,
+        "train_rows": 729540,
+        "valid_open_rows": 37044,
+        "inner_best_iter": 1371,
+        "refit_trees": 1508,
+        "lgbm_rmspe": 0.1451,
+        "ridge_rmspe": 0.2304,
+        "naive_rmspe": 0.2449,
+        "lgbm_wmape": 0.1071,
+        "lgbm_mae": 819.2,
+        "lgbm_bias_pct": 0.28,
+        "ridge_wmape": 0.1531,
+        "naive_wmape": 0.209,
+        "lgbm_rmspe_test_stores": 0.1445
+      },
+      {
+        "fold": 2,
+        "valid_start": "2015-05-09",
+        "valid_end": "2015-06-19",
+        "history_rows": 923549,
+        "train_rows": 766584,
+        "valid_open_rows": 37473,
+        "inner_best_iter": 286,
+        "refit_trees": 315,
+        "lgbm_rmspe": 0.1239,
+        "ridge_rmspe": 0.2148,
+        "naive_rmspe": 0.2039,
+        "lgbm_wmape": 0.0921,
+        "lgbm_mae": 670.2,
+        "lgbm_bias_pct": -2.27,
+        "ridge_wmape": 0.142,
+        "naive_wmape": 0.1583,
+        "lgbm_rmspe_test_stores": 0.1258
+      },
+      {
+        "fold": 3,
+        "valid_start": "2015-06-20",
+        "valid_end": "2015-07-31",
+        "history_rows": 970379,
+        "train_rows": 804056,
+        "valid_open_rows": 40282,
+        "inner_best_iter": 510,
+        "refit_trees": 561,
+        "lgbm_rmspe": 0.1224,
+        "ridge_rmspe": 0.2271,
+        "naive_rmspe": 0.224,
+        "lgbm_wmape": 0.0838,
+        "lgbm_mae": 584.5,
+        "lgbm_bias_pct": 1.87,
+        "ridge_wmape": 0.1435,
+        "naive_wmape": 0.1792,
+        "lgbm_rmspe_test_stores": 0.1233
+      }
+    ],
+    "models": [
+      {
+        "model": "Naive baseline (store mean \u00d7 day-of-week)",
+        "rmspe_mean": 0.2243,
+        "rmspe_std": 0.0167,
+        "wmape_mean": 0.1822,
+        "rmspe_fold1": 0.2449,
+        "rmspe_fold2": 0.2039,
+        "rmspe_fold3": 0.224
+      },
+      {
+        "model": "Ridge regression (log target)",
+        "rmspe_mean": 0.2241,
+        "rmspe_std": 0.0067,
+        "wmape_mean": 0.1462,
+        "rmspe_fold1": 0.2304,
+        "rmspe_fold2": 0.2148,
+        "rmspe_fold3": 0.2271
+      },
+      {
+        "model": "LightGBM (log target) \u2014 selected",
+        "rmspe_mean": 0.1305,
+        "rmspe_std": 0.0104,
+        "wmape_mean": 0.0943,
+        "rmspe_fold1": 0.1451,
+        "rmspe_fold2": 0.1239,
+        "rmspe_fold3": 0.1224
+      }
+    ],
+    "selected_model": "LightGBM (log1p target)",
+    "lgbm_rmspe_mean": 0.1305,
+    "lgbm_rmspe_std": 0.0104,
+    "lgbm_rmspe_fold3": 0.1224,
+    "lgbm_rmspe_fold3_test_stores": 0.1233,
+    "ridge_rmspe_mean": 0.2241,
+    "naive_rmspe_mean": 0.2243,
+    "lgbm_vs_naive_improvement_pct": 41.8,
+    "lgbm_vs_ridge_improvement_pct": 41.8,
+    "fold3_lgbm_test_stores_rmspe": 0.1233,
+    "fold3_ridge_test_stores_rmspe": 0.2088,
+    "fold3_naive_test_stores_rmspe": 0.2236,
+    "best_fold": 3,
+    "worst_fold": 1,
+    "fold3_wmape": 0.0838,
+    "fold3_mae": 584.5,
+    "fold3_bias_pct": 1.87
+  },
+  "final_model": {
+    "inner_best_iter": 1853,
+    "trees": 2038,
+    "inner_rmspe": 0.1174,
+    "trained_on_rows": 844338,
+    "top_features": [
+      {
+        "feature": "STORE_LOG_SALES_MEAN",
+        "gain_share_pct": 43.3
+      },
+      {
+        "feature": "Promo",
+        "gain_share_pct": 16.57
+      },
+      {
+        "feature": "STORE_SALES_MEDIAN",
+        "gain_share_pct": 16.12
+      },
+      {
+        "feature": "DayOfWeek",
+        "gain_share_pct": 6.2
+      },
+      {
+        "feature": "DayOfYear",
+        "gain_share_pct": 3.13
+      },
+      {
+        "feature": "STORE_DOW6_LOGDIFF",
+        "gain_share_pct": 2.73
+      },
+      {
+        "feature": "Day",
+        "gain_share_pct": 2.5
+      },
+      {
+        "feature": "STORE_PROMO_UPLIFT",
+        "gain_share_pct": 1.34
+      },
+      {
+        "feature": "WeekOfYear",
+        "gain_share_pct": 1.31
+      },
+      {
+        "feature": "STORE_DOW2_LOGDIFF",
+        "gain_share_pct": 1.07
+      },
+      {
+        "feature": "STORE_RECENT_LOG_DIFF",
+        "gain_share_pct": 0.82
+      },
+      {
+        "feature": "Year",
+        "gain_share_pct": 0.65
+      }
+    ]
+  },
+  "test_forecast": {
+    "rows": 41088,
+    "open_rows": 35093,
+    "closed_rows": 5984,
+    "total_forecast_sales": 241875738.0,
+    "mean_forecast_open_day": 6892.4,
+    "mean_forecast_promo_day": 8016.7,
+    "mean_forecast_nonpromo_day": 5923.1,
+    "forecast_promo_uplift_pct": 35.3,
+    "mean_expected_growth_pct": -0.38,
+    "median_expected_growth_pct": -0.46
+  },
+  "inventory": {
+    "defaults": {
+      "service_level": 0.95,
+      "lead_time_days": 7,
+      "review_period_days": 7,
+      "holding_rate_daily_pct": 0.05,
+      "margin_pct": 25.0
+    },
+    "default_summary": {
+      "service_level_target_pct": 95.0,
+      "z_value": 1.645,
+      "lead_time_days": 7,
+      "review_period_days": 7,
+      "holding_rate_daily_pct": 0.05,
+      "margin_pct": 25.0,
+      "stores": 1115,
+      "demand": 281113498.0,
+      "fulfilled": 280639128.9460527,
+      "lost_sales": 474369.053947336,
+      "fill_rate_pct": 99.83,
+      "stockout_days_pct": 0.48,
+      "avg_inventory_per_store": 36479.65309192859,
+      "avg_inventory_days": 5.301225666548562,
+      "holding_cost": 854171.0771475079,
+      "lost_margin": 118592.263486834,
+      "gross_margin": 70159782.23651317,
+      "net_contribution": 69305611.15936565,
+      "holding_cost_pct_of_demand": 0.3,
+      "lost_margin_pct_of_demand": 0.04,
+      "net_contribution_pct_of_demand": 24.65,
+      "total_cost_pct_of_demand": 0.35
+    },
+    "curve": [
+      {
+        "service_level_target_pct": 80.0,
+        "fill_rate_pct": 99.55,
+        "stockout_days_pct": 1.15,
+        "avg_inventory_per_store": 34164.768,
+        "avg_inventory_days": 4.955,
+        "holding_cost_pct_of_demand": 0.28,
+        "lost_margin_pct_of_demand": 0.11,
+        "net_contribution_pct_of_demand": 24.6,
+        "total_cost_pct_of_demand": 0.4
+      },
+      {
+        "service_level_target_pct": 85.0,
+        "fill_rate_pct": 99.64,
+        "stockout_days_pct": 0.97,
+        "avg_inventory_per_store": 34721.434,
+        "avg_inventory_days": 5.038,
+        "holding_cost_pct_of_demand": 0.29,
+        "lost_margin_pct_of_demand": 0.09,
+        "net_contribution_pct_of_demand": 24.62,
+        "total_cost_pct_of_demand": 0.38
+      },
+      {
+        "service_level_target_pct": 90.0,
+        "fill_rate_pct": 99.73,
+        "stockout_days_pct": 0.71,
+        "avg_inventory_per_store": 35426.736,
+        "avg_inventory_days": 5.144,
+        "holding_cost_pct_of_demand": 0.3,
+        "lost_margin_pct_of_demand": 0.07,
+        "net_contribution_pct_of_demand": 24.64,
+        "total_cost_pct_of_demand": 0.36
+      },
+      {
+        "service_level_target_pct": 95.0,
+        "fill_rate_pct": 99.83,
+        "stockout_days_pct": 0.48,
+        "avg_inventory_per_store": 36479.653,
+        "avg_inventory_days": 5.301,
+        "holding_cost_pct_of_demand": 0.3,
+        "lost_margin_pct_of_demand": 0.04,
+        "net_contribution_pct_of_demand": 24.65,
+        "total_cost_pct_of_demand": 0.35
+      },
+      {
+        "service_level_target_pct": 97.0,
+        "fill_rate_pct": 99.88,
+        "stockout_days_pct": 0.37,
+        "avg_inventory_per_store": 37168.939,
+        "avg_inventory_days": 5.404,
+        "holding_cost_pct_of_demand": 0.31,
+        "lost_margin_pct_of_demand": 0.03,
+        "net_contribution_pct_of_demand": 24.66,
+        "total_cost_pct_of_demand": 0.34
+      },
+      {
+        "service_level_target_pct": 99.0,
+        "fill_rate_pct": 99.94,
+        "stockout_days_pct": 0.2,
+        "avg_inventory_per_store": 38475.203,
+        "avg_inventory_days": 5.599,
+        "holding_cost_pct_of_demand": 0.32,
+        "lost_margin_pct_of_demand": 0.02,
+        "net_contribution_pct_of_demand": 24.66,
+        "total_cost_pct_of_demand": 0.34
+      },
+      {
+        "service_level_target_pct": 99.5,
+        "fill_rate_pct": 99.96,
+        "stockout_days_pct": 0.12,
+        "avg_inventory_per_store": 39209.417,
+        "avg_inventory_days": 5.708,
+        "holding_cost_pct_of_demand": 0.33,
+        "lost_margin_pct_of_demand": 0.01,
+        "net_contribution_pct_of_demand": 24.66,
+        "total_cost_pct_of_demand": 0.34
+      }
+    ],
+    "leadtime": [
+      {
+        "lead_time_days": 1,
+        "service_level_target_pct": 90.0,
+        "fill_rate_pct": 99.85,
+        "stockout_days_pct": 0.5,
+        "avg_inventory_days": 3.9,
+        "holding_cost_pct_of_demand": 0.22,
+        "lost_margin_pct_of_demand": 0.04,
+        "total_cost_pct_of_demand": 0.26
+      },
+      {
+        "lead_time_days": 1,
+        "service_level_target_pct": 95.0,
+        "fill_rate_pct": 99.91,
+        "stockout_days_pct": 0.32,
+        "avg_inventory_days": 4.02,
+        "holding_cost_pct_of_demand": 0.23,
+        "lost_margin_pct_of_demand": 0.02,
+        "total_cost_pct_of_demand": 0.25
+      },
+      {
+        "lead_time_days": 1,
+        "service_level_target_pct": 99.0,
+        "fill_rate_pct": 99.97,
+        "stockout_days_pct": 0.1,
+        "avg_inventory_days": 4.25,
+        "holding_cost_pct_of_demand": 0.24,
+        "lost_margin_pct_of_demand": 0.01,
+        "total_cost_pct_of_demand": 0.25
+      },
+      {
+        "lead_time_days": 2,
+        "service_level_target_pct": 90.0,
+        "fill_rate_pct": 99.87,
+        "stockout_days_pct": 0.49,
+        "avg_inventory_days": 3.93,
+        "holding_cost_pct_of_demand": 0.23,
+        "lost_margin_pct_of_demand": 0.03,
+        "total_cost_pct_of_demand": 0.26
+      },
+      {
+        "lead_time_days": 2,
+        "service_level_target_pct": 95.0,
+        "fill_rate_pct": 99.93,
+        "stockout_days_pct": 0.26,
+        "avg_inventory_days": 4.06,
+        "holding_cost_pct_of_demand": 0.23,
+        "lost_margin_pct_of_demand": 0.02,
+        "total_cost_pct_of_demand": 0.25
+      },
+      {
+        "lead_time_days": 2,
+        "service_level_target_pct": 99.0,
+        "fill_rate_pct": 99.98,
+        "stockout_days_pct": 0.08,
+        "avg_inventory_days": 4.3,
+        "holding_cost_pct_of_demand": 0.25,
+        "lost_margin_pct_of_demand": 0.0,
+        "total_cost_pct_of_demand": 0.25
+      },
+      {
+        "lead_time_days": 4,
+        "service_level_target_pct": 90.0,
+        "fill_rate_pct": 99.83,
+        "stockout_days_pct": 0.59,
+        "avg_inventory_days": 4.37,
+        "holding_cost_pct_of_demand": 0.25,
+        "lost_margin_pct_of_demand": 0.04,
+        "total_cost_pct_of_demand": 0.29
+      },
+      {
+        "lead_time_days": 4,
+        "service_level_target_pct": 95.0,
+        "fill_rate_pct": 99.9,
+        "stockout_days_pct": 0.35,
+        "avg_inventory_days": 4.51,
+        "holding_cost_pct_of_demand": 0.26,
+        "lost_margin_pct_of_demand": 0.02,
+        "total_cost_pct_of_demand": 0.28
+      },
+      {
+        "lead_time_days": 4,
+        "service_level_target_pct": 99.0,
+        "fill_rate_pct": 99.98,
+        "stockout_days_pct": 0.1,
+        "avg_inventory_days": 4.78,
+        "holding_cost_pct_of_demand": 0.27,
+        "lost_margin_pct_of_demand": 0.01,
+        "total_cost_pct_of_demand": 0.28
+      },
+      {
+        "lead_time_days": 7,
+        "service_level_target_pct": 90.0,
+        "fill_rate_pct": 99.73,
+        "stockout_days_pct": 0.71,
+        "avg_inventory_days": 5.14,
+        "holding_cost_pct_of_demand": 0.3,
+        "lost_margin_pct_of_demand": 0.07,
+        "total_cost_pct_of_demand": 0.36
+      },
+      {
+        "lead_time_days": 7,
+        "service_level_target_pct": 95.0,
+        "fill_rate_pct": 99.83,
+        "stockout_days_pct": 0.48,
+        "avg_inventory_days": 5.3,
+        "holding_cost_pct_of_demand": 0.3,
+        "lost_margin_pct_of_demand": 0.04,
+        "total_cost_pct_of_demand": 0.35
+      },
+      {
+        "lead_time_days": 7,
+        "service_level_target_pct": 99.0,
+        "fill_rate_pct": 99.94,
+        "stockout_days_pct": 0.2,
+        "avg_inventory_days": 5.6,
+        "holding_cost_pct_of_demand": 0.32,
+        "lost_margin_pct_of_demand": 0.02,
+        "total_cost_pct_of_demand": 0.34
+      },
+      {
+        "lead_time_days": 10,
+        "service_level_target_pct": 90.0,
+        "fill_rate_pct": 99.71,
+        "stockout_days_pct": 0.79,
+        "avg_inventory_days": 5.71,
+        "holding_cost_pct_of_demand": 0.33,
+        "lost_margin_pct_of_demand": 0.07,
+        "total_cost_pct_of_demand": 0.4
+      },
+      {
+        "lead_time_days": 10,
+        "service_level_target_pct": 95.0,
+        "fill_rate_pct": 99.83,
+        "stockout_days_pct": 0.5,
+        "avg_inventory_days": 5.88,
+        "holding_cost_pct_of_demand": 0.34,
+        "lost_margin_pct_of_demand": 0.04,
+        "total_cost_pct_of_demand": 0.38
+      },
+      {
+        "lead_time_days": 10,
+        "service_level_target_pct": 99.0,
+        "fill_rate_pct": 99.94,
+        "stockout_days_pct": 0.2,
+        "avg_inventory_days": 6.21,
+        "holding_cost_pct_of_demand": 0.36,
+        "lost_margin_pct_of_demand": 0.01,
+        "total_cost_pct_of_demand": 0.37
+      },
+      {
+        "lead_time_days": 14,
+        "service_level_target_pct": 90.0,
+        "fill_rate_pct": 99.62,
+        "stockout_days_pct": 0.84,
+        "avg_inventory_days": 6.98,
+        "holding_cost_pct_of_demand": 0.4,
+        "lost_margin_pct_of_demand": 0.09,
+        "total_cost_pct_of_demand": 0.49
+      },
+      {
+        "lead_time_days": 14,
+        "service_level_target_pct": 95.0,
+        "fill_rate_pct": 99.74,
+        "stockout_days_pct": 0.58,
+        "avg_inventory_days": 7.17,
+        "holding_cost_pct_of_demand": 0.41,
+        "lost_margin_pct_of_demand": 0.06,
+        "total_cost_pct_of_demand": 0.48
+      },
+      {
+        "lead_time_days": 14,
+        "service_level_target_pct": 99.0,
+        "fill_rate_pct": 99.89,
+        "stockout_days_pct": 0.3,
+        "avg_inventory_days": 7.53,
+        "holding_cost_pct_of_demand": 0.43,
+        "lost_margin_pct_of_demand": 0.03,
+        "total_cost_pct_of_demand": 0.46
+      }
+    ]
+  }
+}

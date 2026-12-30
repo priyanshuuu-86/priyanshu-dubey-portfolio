@@ -1,0 +1,300 @@
+{
+  "dataset": {
+    "name": "Home Credit Default Risk \u2014 application_train",
+    "applications": 307511,
+    "features": 171,
+    "defaults": 24825,
+    "default_rate_pct": 8.07,
+    "train_rows": 246008,
+    "holdout_rows": 61503,
+    "train_default_rate_pct": 8.07,
+    "holdout_default_rate_pct": 8.07
+  },
+  "data_quality": {
+    "raw_rows": 307511,
+    "raw_columns": 122,
+    "target_default_rate_pct": 8.07,
+    "defaults": 24825,
+    "days_employed_sentinel": 55374,
+    "gender_xna": 4,
+    "derived_features": [
+      "AGE_YEARS",
+      "EMPLOYED_YEARS",
+      "CREDIT_INCOME_RATIO",
+      "ANNUITY_INCOME_RATIO",
+      "CREDIT_TERM_MONTHS",
+      "INCOME_PER_PERSON",
+      "GOODS_CREDIT_DIFF",
+      "DOWN_PAYMENT_RATIO",
+      "EXT_SOURCE_MEAN",
+      "EXT_SOURCE_MIN",
+      "EXT_SOURCE_COUNT",
+      "FLAG_DAYS_EMPLOYED_ANOMALY"
+    ],
+    "bureau": {
+      "rows": 1716428,
+      "customers": 305811,
+      "features": 20,
+      "coverage_pct": 85.7
+    },
+    "previous_application": {
+      "rows": 1670214,
+      "customers": 338857,
+      "features": 17,
+      "coverage_pct": 94.6
+    },
+    "final_rows": 307511,
+    "final_columns": 173,
+    "feature_columns": 171,
+    "missing_top10_pct": {
+      "COMMONAREA_MODE": 69.9,
+      "COMMONAREA_AVG": 69.9,
+      "COMMONAREA_MEDI": 69.9,
+      "NONLIVINGAPARTMENTS_MEDI": 69.4,
+      "NONLIVINGAPARTMENTS_MODE": 69.4,
+      "NONLIVINGAPARTMENTS_AVG": 69.4,
+      "FONDKAPREMONT_MODE": 68.4,
+      "LIVINGAPARTMENTS_MODE": 68.4,
+      "LIVINGAPARTMENTS_MEDI": 68.4,
+      "LIVINGAPARTMENTS_AVG": 68.4
+    },
+    "columns_with_any_missing": 103,
+    "categorical_columns": [
+      "NAME_CONTRACT_TYPE",
+      "CODE_GENDER",
+      "FLAG_OWN_CAR",
+      "FLAG_OWN_REALTY",
+      "NAME_TYPE_SUITE",
+      "NAME_INCOME_TYPE",
+      "NAME_EDUCATION_TYPE",
+      "NAME_FAMILY_STATUS",
+      "NAME_HOUSING_TYPE",
+      "OCCUPATION_TYPE",
+      "WEEKDAY_APPR_PROCESS_START",
+      "ORGANIZATION_TYPE",
+      "FONDKAPREMONT_MODE",
+      "HOUSETYPE_MODE",
+      "WALLSMATERIAL_MODE",
+      "EMERGENCYSTATE_MODE"
+    ]
+  },
+  "models": {
+    "logreg": {
+      "holdout_auc": 0.76309,
+      "holdout_pr_auc": 0.25165,
+      "holdout_ks": 0.3916,
+      "holdout_brier": 0.06744
+    },
+    "lgbm_raw": {
+      "holdout_auc": 0.78146,
+      "holdout_pr_auc": 0.27864,
+      "holdout_ks": 0.4209,
+      "holdout_brier": 0.06612
+    },
+    "lgbm_calibrated": {
+      "holdout_auc": 0.78123,
+      "holdout_pr_auc": 0.27207,
+      "holdout_ks": 0.4195,
+      "holdout_brier": 0.06614
+    },
+    "cv_auc_mean": 0.77656,
+    "cv_auc_std": 0.00124,
+    "cv_folds": 5,
+    "final_n_estimators": 781,
+    "auc_lift_vs_logreg": 0.01837,
+    "pr_auc_lift_vs_baseline_rate": 0.19791
+  },
+  "calibration": {
+    "brier_raw": 0.06612,
+    "brier_calibrated": 0.06614,
+    "mean_abs_calibration_error_raw_pct": 0.4,
+    "mean_abs_calibration_error_calibrated_pct": 0.38,
+    "mean_predicted_pd_calibrated_pct": 8.08,
+    "actual_default_rate_holdout_pct": 8.07,
+    "calibrator": "Isotonic regression fitted on 5-fold out-of-fold predictions (train only)"
+  },
+  "scorecard": {
+    "base_score": 600,
+    "base_odds_good_to_bad": 50.0,
+    "pdo": 20.0,
+    "score_formula": "score = BASE_SCORE - (PDO / ln 2) * ln( odds_bad / (1 / BASE_ODDS) )",
+    "score_mean_holdout": 571.0,
+    "score_median_holdout": 573.4,
+    "score_cutoff_at_12pct_pd": 544.6,
+    "score_cutoff_at_30pct_pd": 511.6,
+    "bands": [
+      {
+        "band": "A \u00b7 Very low",
+        "applicants": 25795,
+        "share_pct": 41.94,
+        "share_of_defaults_captured_pct": 10.72,
+        "actual_default_rate_pct": 2.06,
+        "avg_predicted_pd_pct": 2.14,
+        "avg_score": 600.8,
+        "approved_share_pct": 100.0
+      },
+      {
+        "band": "B \u00b7 Low",
+        "applicants": 15196,
+        "share_pct": 24.71,
+        "share_of_defaults_captured_pct": 17.52,
+        "actual_default_rate_pct": 5.73,
+        "avg_predicted_pd_pct": 5.78,
+        "avg_score": 568.4,
+        "approved_share_pct": 100.0
+      },
+      {
+        "band": "C \u00b7 Moderate",
+        "applicants": 11061,
+        "share_pct": 17.98,
+        "share_of_defaults_captured_pct": 23.71,
+        "actual_default_rate_pct": 10.64,
+        "avg_predicted_pd_pct": 10.99,
+        "avg_score": 547.9,
+        "approved_share_pct": 71.4
+      },
+      {
+        "band": "D \u00b7 Elevated",
+        "applicants": 7497,
+        "share_pct": 12.19,
+        "share_of_defaults_captured_pct": 31.64,
+        "actual_default_rate_pct": 20.96,
+        "avg_predicted_pd_pct": 20.47,
+        "avg_score": 526.8,
+        "approved_share_pct": 0.0
+      },
+      {
+        "band": "E \u00b7 High",
+        "applicants": 1954,
+        "share_pct": 3.18,
+        "share_of_defaults_captured_pct": 16.41,
+        "actual_default_rate_pct": 41.71,
+        "avg_predicted_pd_pct": 40.3,
+        "avg_score": 498.7,
+        "approved_share_pct": 0.0
+      }
+    ]
+  },
+  "decision_defaults": {
+    "margin": 0.12,
+    "lgd": 0.6,
+    "approve_threshold": 0.12,
+    "breakeven_pd_pct": 16.67,
+    "at_12pct": {
+      "threshold": 0.12,
+      "approved": 48892.0,
+      "approval_rate_pct": 79.5,
+      "bad_rate_approved_pct": 4.43,
+      "defaults_captured_pct": 43.63,
+      "expected_profit_per_loan_pct": 8.719,
+      "realized_profit_per_loan_pct": 8.81,
+      "expected_profit_per_1000": 69.31,
+      "realized_profit_per_1000": 70.04
+    },
+    "at_5pct": {
+      "threshold": 0.05,
+      "approved": 32990.0,
+      "approval_rate_pct": 53.64,
+      "bad_rate_approved_pct": 2.61,
+      "defaults_captured_pct": 17.34,
+      "expected_profit_per_loan_pct": 10.077,
+      "realized_profit_per_loan_pct": 10.121,
+      "expected_profit_per_1000": 54.06,
+      "realized_profit_per_1000": 54.29
+    },
+    "profit_maximising_threshold": 0.16,
+    "profit_maximising_approval_rate_pct": 86.94,
+    "profit_maximising_bad_rate_pct": 5.22,
+    "profit_maximising_expected_profit_per_1000": 70.71,
+    "profit_maximising_realized_profit_per_1000": 71.68
+  },
+  "shap": {
+    "base_value_logodds": -2.8941,
+    "base_pd_pct": 5.24,
+    "sample_rows": 3000,
+    "top_features": [
+      {
+        "feature": "EXT_SOURCE_MEAN",
+        "mean_abs_shap": 0.4585,
+        "share_pct": 15.32
+      },
+      {
+        "feature": "CREDIT_TERM_MONTHS",
+        "mean_abs_shap": 0.1068,
+        "share_pct": 3.57
+      },
+      {
+        "feature": "CODE_GENDER",
+        "mean_abs_shap": 0.0961,
+        "share_pct": 3.21
+      },
+      {
+        "feature": "ORGANIZATION_TYPE",
+        "mean_abs_shap": 0.0937,
+        "share_pct": 3.13
+      },
+      {
+        "feature": "BUREAU_DEBT_TO_CREDIT",
+        "mean_abs_shap": 0.0837,
+        "share_pct": 2.8
+      },
+      {
+        "feature": "PREV_CNT_PAYMENT_MEAN",
+        "mean_abs_shap": 0.0826,
+        "share_pct": 2.76
+      },
+      {
+        "feature": "OWN_CAR_AGE",
+        "mean_abs_shap": 0.0735,
+        "share_pct": 2.46
+      },
+      {
+        "feature": "PREV_AMT_ANNUITY_MEAN",
+        "mean_abs_shap": 0.0714,
+        "share_pct": 2.39
+      },
+      {
+        "feature": "PREV_CREDIT_TO_APPLICATION",
+        "mean_abs_shap": 0.0713,
+        "share_pct": 2.38
+      },
+      {
+        "feature": "EXT_SOURCE_1",
+        "mean_abs_shap": 0.0686,
+        "share_pct": 2.29
+      },
+      {
+        "feature": "NAME_EDUCATION_TYPE",
+        "mean_abs_shap": 0.0673,
+        "share_pct": 2.25
+      },
+      {
+        "feature": "BUREAU_AMT_MAX_OVERDUE",
+        "mean_abs_shap": 0.0631,
+        "share_pct": 2.11
+      }
+    ]
+  },
+  "segments": {
+    "highest_default_age_band": {
+      "segment_value": "26-29",
+      "applicants": 5670,
+      "default_rate_pct": 11.31
+    },
+    "lowest_default_age_band": {
+      "segment_value": "60+",
+      "applicants": 7188,
+      "default_rate_pct": 4.97
+    },
+    "highest_default_education": {
+      "segment_value": "Lower secondary",
+      "applicants": 791,
+      "default_rate_pct": 10.37
+    },
+    "lowest_default_education": {
+      "segment_value": "Academic degree",
+      "applicants": 40,
+      "default_rate_pct": 2.5
+    }
+  }
+}

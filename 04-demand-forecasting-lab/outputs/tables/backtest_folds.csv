@@ -1,0 +1,4 @@
+fold,valid_start,valid_end,history_rows,train_rows,valid_open_rows,inner_best_iter,refit_trees,lgbm_rmspe,ridge_rmspe,naive_rmspe,lgbm_wmape,lgbm_mae,lgbm_bias_pct,ridge_wmape,naive_wmape,lgbm_rmspe_test_stores
+1,2015-03-28,2015-05-08,876719,729540,37044,1371,1508,0.1451,0.2304,0.2449,0.1071,819.2,0.28,0.1531,0.209,0.1445
+2,2015-05-09,2015-06-19,923549,766584,37473,286,315,0.1239,0.2148,0.2039,0.0921,670.2,-2.27,0.142,0.1583,0.1258
+3,2015-06-20,2015-07-31,970379,804056,40282,510,561,0.1224,0.2271,0.224,0.0838,584.5,1.87,0.1435,0.1792,0.1233

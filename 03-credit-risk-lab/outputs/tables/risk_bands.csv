@@ -1,0 +1,6 @@
+risk_band,applicants,defaults,actual_default_rate_pct,avg_predicted_pd_pct,avg_score,approved_share_pct,share_of_applicants_pct,share_of_defaults_captured_pct
+A · Very low,25795,532,2.06,2.14,600.8305834464044,100.0,41.94,10.72
+B · Low,15196,870,5.73,5.78,568.350888391682,100.0,24.71,17.52
+C · Moderate,11061,1177,10.64,10.99,547.8777868185517,71.4,17.98,23.71
+D · Elevated,7497,1571,20.96,20.47,526.7611844737895,0.0,12.19,31.64
+E · High,1954,815,41.71,40.3,498.66090071647903,0.0,3.18,16.41

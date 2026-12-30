@@ -1,0 +1,94 @@
+{
+  "snapshot_date": "2011-12-10",
+  "last_complete_month": "2011-11",
+  "data_quality": {
+    "source": "UCI Online Retail II (DOI 10.24432/C5CG6D)",
+    "sheets": [
+      "Year 2009-2010",
+      "Year 2010-2011"
+    ],
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "raw_rows": 1067371,
+    "duplicates_removed": 34337,
+    "cancelled_invoice_rows_removed": 19110,
+    "nonpositive_quantity_rows_removed": 3393,
+    "nonpositive_price_rows_removed": 2621,
+    "valid_sales_rows": 1007910,
+    "valid_sales_revenue_gbp": 20464646.52,
+    "unique_invoices_valid": 40076,
+    "unique_products_valid": 4744,
+    "missing_customer_rows": 228487,
+    "missing_customer_revenue_gbp": 3090394.12,
+    "missing_customer_revenue_share_pct": 15.1,
+    "customer_sales_rows": 779423,
+    "customer_sales_revenue_gbp": 17374252.4,
+    "unique_customers": 5878,
+    "unique_customer_invoices": 36969,
+    "countries": 41,
+    "run_seconds": 39.1
+  },
+  "customer_base": {
+    "identified_customers_total": 5878,
+    "identified_revenue_gbp": 17374252.4,
+    "customer_orders": 36969,
+    "aov_gbp": 469.97,
+    "repeat_customer_rate_pct": 72.4,
+    "active_customers_12m": 4264,
+    "active_revenue_12m_gbp": 8576018.67,
+    "lapsed_customers_gt_365d": 1614,
+    "lapsed_historic_revenue_gbp": 1288384.13
+  },
+  "concentration": {
+    "top_1pct_revenue_share_pct": 32.0,
+    "top_5pct_revenue_share_pct": 52.0,
+    "top_10pct_revenue_share_pct": 63.9,
+    "top_20pct_revenue_share_pct": 77.2,
+    "top_30pct_revenue_share_pct": 85.0
+  },
+  "trend": {
+    "peak_month": "2010-11",
+    "peak_revenue_gbp": 1166460.02,
+    "latest_complete_month": "2011-11",
+    "latest_revenue_gbp": 1155668.61,
+    "nov_2011_vs_nov_2010_growth_pct": -0.9
+  },
+  "rfm": {
+    "top_segment": "Champions",
+    "top_segment_revenue_share_pct": 64.0,
+    "top_segment_customer_share_pct": 21.6
+  },
+  "risk": {
+    "at_risk_customers": 1562,
+    "at_risk_customer_share_pct": 36.6,
+    "revenue_at_risk_gbp": 1823944.55,
+    "revenue_at_risk_share_pct": 21.3,
+    "high_customers": 1562,
+    "high_revenue_gbp": 1823944.55,
+    "medium_customers": 624,
+    "medium_revenue_gbp": 871838.82,
+    "low_customers": 2078,
+    "low_revenue_gbp": 5880235.3
+  },
+  "backtest": {
+    "as_of": "2011-09-10 23:59:59",
+    "high_risk_retention_90d_pct": 39.8,
+    "medium_risk_retention_90d_pct": 66.7,
+    "low_risk_retention_90d_pct": 69.2,
+    "retention_gap_pp": 29.4,
+    "retention_by_tier_pct": {
+      "High": 39.8,
+      "Medium": 66.7,
+      "Low": 69.2
+    },
+    "avg_forward_90d_revenue_by_tier_gbp": {
+      "High": 356.36,
+      "Medium": 763.78,
+      "Low": 1465.76
+    }
+  },
+  "cohort": {
+    "month_1_avg_retention_pct": 21.5,
+    "month_12_avg_retention_pct": 19.5
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "raw_rows": 307511,
+  "raw_columns": 122,
+  "target_default_rate_pct": 8.07,
+  "defaults": 24825,
+  "days_employed_sentinel": 55374,
+  "gender_xna": 4,
+  "derived_features": [
+    "AGE_YEARS",
+    "EMPLOYED_YEARS",
+    "CREDIT_INCOME_RATIO",
+    "ANNUITY_INCOME_RATIO",
+    "CREDIT_TERM_MONTHS",
+    "INCOME_PER_PERSON",
+    "GOODS_CREDIT_DIFF",
+    "DOWN_PAYMENT_RATIO",
+    "EXT_SOURCE_MEAN",
+    "EXT_SOURCE_MIN",
+    "EXT_SOURCE_COUNT",
+    "FLAG_DAYS_EMPLOYED_ANOMALY"
+  ],
+  "bureau": {
+    "rows": 1716428,
+    "customers": 305811,
+    "features": 20,
+    "coverage_pct": 85.7
+  },
+  "previous_application": {
+    "rows": 1670214,
+    "customers": 338857,
+    "features": 17,
+    "coverage_pct": 94.6
+  },
+  "final_rows": 307511,
+  "final_columns": 173,
+  "feature_columns": 171,
+  "missing_top10_pct": {
+    "COMMONAREA_MODE": 69.9,
+    "COMMONAREA_AVG": 69.9,
+    "COMMONAREA_MEDI": 69.9,
+    "NONLIVINGAPARTMENTS_MEDI": 69.4,
+    "NONLIVINGAPARTMENTS_MODE": 69.4,
+    "NONLIVINGAPARTMENTS_AVG": 69.4,
+    "FONDKAPREMONT_MODE": 68.4,
+    "LIVINGAPARTMENTS_MODE": 68.4,
+    "LIVINGAPARTMENTS_MEDI": 68.4,
+    "LIVINGAPARTMENTS_AVG": 68.4
+  },
+  "columns_with_any_missing": 103,
+  "categorical_columns": [
+    "NAME_CONTRACT_TYPE",
+    "CODE_GENDER",
+    "FLAG_OWN_CAR",
+    "FLAG_OWN_REALTY",
+    "NAME_TYPE_SUITE",
+    "NAME_INCOME_TYPE",
+    "NAME_EDUCATION_TYPE",
+    "NAME_FAMILY_STATUS",
+    "NAME_HOUSING_TYPE",
+    "OCCUPATION_TYPE",
+    "WEEKDAY_APPR_PROCESS_START",
+    "ORGANIZATION_TYPE",
+    "FONDKAPREMONT_MODE",
+    "HOUSETYPE_MODE",
+    "WALLSMATERIAL_MODE",
+    "EMERGENCYSTATE_MODE"
+  ]
+}

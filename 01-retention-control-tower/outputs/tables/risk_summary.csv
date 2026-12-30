@@ -1,0 +1,4 @@
+risk_tier,customers,revenue_12m,avg_recency_days,avg_orders_12m,avg_12m_value,avg_risk_score,revenue_at_risk,customer_share_pct,revenue_share_pct
+High,1562,1823944.55,185.88,2.46,1167.7,54.8,1823944.55,36.63,21.27
+Medium,624,871838.82,62.36,3.37,1397.18,16.9,0.0,14.63,10.17
+Low,2078,5880235.3,22.62,5.68,2829.76,1.95,0.0,48.73,68.57

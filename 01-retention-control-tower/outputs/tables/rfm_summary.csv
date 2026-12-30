@@ -1,0 +1,10 @@
+rfm_segment,customers,revenue_12m,avg_recency_days,avg_orders_12m,avg_12m_value,customer_share_pct,revenue_share_pct
+Champions,919,5491220.02,12.74,10.89,5975.21,21.55,64.03
+Loyal Customers,502,919037.35,36.29,5.1,1830.75,11.77,10.72
+Can't Lose Them,352,839837.59,135.33,3.54,2385.9,8.26,9.79
+Potential Loyalists,473,482829.78,17.02,1.97,1020.78,11.09,5.63
+Hibernating,969,289104.85,207.51,1.07,298.35,22.73,3.37
+At Risk (RFM),385,189854.59,156.57,2.67,493.13,9.03,2.21
+Other,183,163239.34,50.1,2.28,892.02,4.29,1.9
+Needs Attention,343,157298.61,51.49,1.14,458.6,8.04,1.83
+New / Recent,138,43596.54,17.91,1.0,315.92,3.24,0.51

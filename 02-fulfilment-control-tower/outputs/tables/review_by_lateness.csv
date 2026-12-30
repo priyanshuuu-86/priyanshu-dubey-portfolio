@@ -1,0 +1,6 @@
+lateness_bucket,orders,avg_review,one_star_share_pct,five_star_share_pct,avg_delivery_days,avg_late_days,avg_handoff_days,avg_transit_days,avg_order_value,gmv,share_of_orders_pct
+On time / early,89936,4.29,6.58,61.93,11.0,-13.51,2.6,7.98,158.67,14270217.19,93.23
+1-3 days late,1870,3.29,24.87,32.83,23.31,1.83,4.71,18.07,157.75,294983.92,1.94
+4-7 days late,1802,2.1,56.83,13.65,28.23,5.52,5.4,22.28,184.59,332635.24,1.87
+8-14 days late,1478,1.67,69.08,6.7,35.03,10.59,5.87,28.68,181.9,268844.87,1.53
+15+ days late,1384,1.72,66.55,6.94,54.62,29.18,6.54,47.59,183.95,254401.63,1.43
