@@ -15,7 +15,7 @@ Or just open `index.html` in a browser.
 ## What's inside
 
 ```
-portfolio-site/
+(repository root)
 ├── index.html      # hero, projects section, skills, approach, about, contact, case-study dialog
 ├── styles.css      # design system shared with the project dashboards (navy / teal / aqua / amber / coral)
 ├── script.js       # project data, filters, case-study modal, GitHub API live stats, copy-email, scroll spy
@@ -32,9 +32,10 @@ portfolio-site/
 
 ## Deploy (GitHub Pages)
 
-1. Copy `portfolio-site/*` to the root of the `priyanshuuu-86/priyanshu-dubey-portfolio` repository (or serve from `/portfolio-site`).
-2. Settings → Pages → Deploy from branch `main` → `/ (root)`.
-3. Site appears at `https://priyanshuuu-86.github.io/priyanshu-dubey-portfolio/`.
+The site is already served from the repository root (`index.html`, `styles.css`, `script.js`, `assets/`):
+
+1. Repository `priyanshuuu-86/priyanshu-dubey-portfolio` → Settings → Pages → Deploy from branch `main` → `/ (root)`.
+2. Site appears at `https://priyanshuuu-86.github.io/priyanshu-dubey-portfolio/`.
 
 ## Add live dashboard links
 

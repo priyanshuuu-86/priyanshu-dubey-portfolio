@@ -9,12 +9,12 @@ const SITE_CONFIG = {
   branch: "main",
   linkedin: "https://www.linkedin.com/in/priyanshu-dubey-773224274",
   email: "priyanshudubey8866@gmail.com",
-  // Live Streamlit URLs — fill these in after deploying the four dashboards.
+  // Live Streamlit Community Cloud URLs (deployed from this repository).
   live: {
-    da1: "",
-    da2: "",
-    ds1: "",
-    ds2: ""
+    da1: "https://priyanshu-dubey-portfolio-xebwdjdisbr2cszc6ewyk9.streamlit.app/",
+    da2: "https://priyanshu-dubey-portfolio-cginjw5hutgfgenlhxmwtg.streamlit.app/",
+    ds1: "https://priyanshu-dubey-portfolio-whl2a3izghci6s7fsdinzt.streamlit.app/",
+    ds2: "https://priyanshu-dubey-portfolio-baedjmttczv5ncwijboptu.streamlit.app/"
   }
 };
 

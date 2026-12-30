@@ -22,6 +22,14 @@ index.html, styles.css, script.js, assets/   # Public portfolio site (served at 
 docs/                           # LinkedIn profile rewrite + portfolio review notes
 ```
 
+## Live links
+
+- **Portfolio:** https://priyanshuuu-86.github.io/priyanshu-dubey-portfolio/
+- **01 · Retention Control Tower:** https://priyanshu-dubey-portfolio-xebwdjdisbr2cszc6ewyk9.streamlit.app/
+- **02 · Fulfilment Control Tower:** https://priyanshu-dubey-portfolio-cginjw5hutgfgenlhxmwtg.streamlit.app/
+- **03 · Credit Risk Lab:** https://priyanshu-dubey-portfolio-whl2a3izghci6s7fsdinzt.streamlit.app/
+- **04 · Demand Forecasting & Inventory Simulator:** https://priyanshu-dubey-portfolio-baedjmttczv5ncwijboptu.streamlit.app/
+
 ## Portfolio site (local preview)
 
 ```bash
